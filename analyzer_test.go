@@ -16,6 +16,7 @@ func TestAnalyzer(t *testing.T) {
 	}{
 		{name: "copy contexts and flow", pattern: "a"},
 		{name: "all API methods", pattern: "methods"},
+		{name: "constant index keys", pattern: "indexkeys"},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {

@@ -998,6 +998,13 @@ func constantInt(info *types.Info, expression ast.Expr) (int, bool) {
 	if value == nil {
 		return 0, false
 	}
+	// Index expressions also include ordinary map keys. Convert numeric
+	// constants first so valid indexes such as 1.0 remain supported, while
+	// non-integer keys never reach Int64Val, which would panic.
+	value = constant.ToInt(value)
+	if value.Kind() != constant.Int {
+		return 0, false
+	}
 	integer, exact := constant.Int64Val(value)
 	return int(integer), exact && integer >= 0
 }
