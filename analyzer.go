@@ -995,7 +995,7 @@ func arrayPath(index int) string { return "/a" + strconv.Itoa(index) }
 
 func constantInt(info *types.Info, expression ast.Expr) (int, bool) {
 	value := info.Types[expression].Value
-	if value == nil {
+	if value == nil || value.Kind() != constant.Int {
 		return 0, false
 	}
 	integer, exact := constant.Int64Val(value)
